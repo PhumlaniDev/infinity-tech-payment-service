@@ -42,7 +42,7 @@ public class PaymentController {
    *   → returns { sessionUrl }      frontend redirects user
    */
   @PostMapping("/checkout")
-  @PreAuthorize("hasRole('USER')")
+  @PreAuthorize("hasRole('user')")
   @Operation(summary = "Create a Stripe checkout session")
   public ResponseEntity<ApiResponse<CheckoutResponseDto>> createCheckoutSession(
           @RequestBody @Valid PaymentConfirmationRequestDto request) {
@@ -91,7 +91,7 @@ public class PaymentController {
    * to confirm the payment status before showing a confirmation page.
    */
   @GetMapping("/{paymentId}")
-  @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+  @PreAuthorize("hasAnyRole('user', 'admin')")
   @Operation(summary = "Get payment by ID")
   public ResponseEntity<ApiResponse<PaymentResponseDto>> getPaymentById(
           @PathVariable Long paymentId) {
@@ -104,7 +104,7 @@ public class PaymentController {
    * Used by order-service or frontend to check payment status for an order.
    */
   @GetMapping("/order/{orderId}")
-  @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+  @PreAuthorize("hasAnyRole('user', 'admin')")
   @Operation(summary = "Get payment status for an order")
   public ResponseEntity<ApiResponse<PaymentResponseDto>> getPaymentByOrderId(
           @PathVariable Long orderId) {
@@ -117,7 +117,7 @@ public class PaymentController {
    * Used by admin dashboard or user payment history page.
    */
   @GetMapping("/user/{userId}")
-  @PreAuthorize("hasRole('ADMIN') or #userId == authentication.name")
+  @PreAuthorize("hasRole('admin') or #userId == authentication.name")
   @Operation(summary = "Get all payments for a user")
   public ResponseEntity<ApiResponse<List<PaymentResponseDto>>> getPaymentsByUser(
           @PathVariable String userId) {
